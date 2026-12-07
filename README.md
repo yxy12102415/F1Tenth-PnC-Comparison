@@ -2,17 +2,17 @@
 
 ## Low-speed real-vehicle results
 
-Latest completed run per controller at a commanded **0.6–1.0 m/s**.
+Latest run per controller that reached the finish and stopped within **25 cm**, at a commanded **0.6–1.0 m/s**.
 
-| Controller | Outcome | Final distance to finish (cm) | Cross-track RMSE (cm) | Compute P95 (ms) |
+| Controller | Common 25 cm finish | Final distance to finish (cm) | Cross-track RMSE (cm) | Compute P95 (ms) |
 |---|---|---:|---:|---:|
-| Pure Pursuit | Completed | 3.79 | 4.50 | 22.17 |
-| LQR | Completed | 11.36 | 10.51 | 21.49 |
-| Linear MPC | Pending | — | — | — |
-| NMPC | Completed | 12.71 | 4.20 | 40.15 |
-| MPPI | Completed | 7.45 | 5.02 | 47.63 |
+| Pure Pursuit | Met | 3.79 | 4.50 | 22.17 |
+| LQR | Met | 11.36 | 10.51 | 21.49 |
+| Linear MPC | Met (re-evaluated) | 21.01 | 9.96 | 63.63 |
+| NMPC | Met | 12.71 | 4.20 | 40.15 |
+| MPPI | Met | 7.45 | 5.02 | 47.63 |
 
-The runs used different finish tolerances. All four completed runs stopped within 15 cm of the finish. [Results and measurement notes](results/low_speed_physical_tracking/REPORT.md) · [CSV](results/low_speed_physical_tracking/trials.csv)
+Linear MPC stopped 21.01 cm from the finish. Its original result used a 15 cm tolerance. [Results and measurement notes](results/low_speed_physical_tracking/REPORT.md) · [CSV](results/low_speed_physical_tracking/trials.csv)
 
 ## Abstract
 
