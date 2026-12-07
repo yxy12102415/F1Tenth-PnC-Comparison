@@ -1,6 +1,6 @@
-trial,controller,logged_outcome,within_common_25cm_at_finish,endpoint_error_cm,endpoint_measurement,peak_cross_track_cm,cross_track_rmse_cm,control_compute_p95_ms,control_compute_max_ms,tracking_samples,logged_outer_compute_deadline_ms,logged_cross_track_limit_cm
-T05,pp,completed,true,3.79,reconstructed_near_standstill,10.76,4.50,22.17,28.11,206,,
-T03,lqr,completed,true,11.36,reconstructed_near_standstill,24.56,10.51,21.49,27.38,216,,
-T10,linear_mpc,stopped_outside_finish_tolerance,true,21.01,reconstructed_near_standstill,23.33,9.96,63.63,68.71,176,200,50
-T11,nmpc,completed,true,12.71,at_confirmed_standstill,8.23,4.20,40.15,49.58,226,200,50
-T12,mppi,completed,true,7.45,at_confirmed_standstill,11.24,5.02,47.63,57.23,231,200,50
+controller,outcome,endpoint_error_cm,cross_track_rmse_cm,peak_cross_track_cm,control_compute_p95_ms,control_compute_max_ms,tracking_samples,finish_tolerance_cm,cross_track_limit_cm,outer_compute_deadline_ms
+pp,completed,14.21,5.63,12.13,22.86,36.44,212,25,50,200
+lqr,completed,9.60,4.72,10.22,22.94,31.94,242,25,50,200
+linear_mpc,completed,20.02,8.83,20.23,64.38,80.47,187,25,50,200
+nmpc,completed,7.16,5.34,10.83,42.12,65.63,245,25,50,200
+mppi,completed,13.27,5.64,10.42,46.97,62.62,221,25,50,200
