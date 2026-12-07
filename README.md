@@ -1,5 +1,19 @@
 # F1TENTH Planning and Control Comparison
 
+## Low-speed real-vehicle results
+
+Latest completed run per controller at a commanded **0.6–1.0 m/s**.
+
+| Controller | Outcome | Final distance to finish (cm) | Cross-track RMSE (cm) | Compute P95 (ms) |
+|---|---|---:|---:|---:|
+| Pure Pursuit | Completed | 3.79 | 4.50 | 22.17 |
+| LQR | Completed | 11.36 | 10.51 | 21.49 |
+| Linear MPC | Pending | — | — | — |
+| NMPC | Completed | 12.71 | 4.20 | 40.15 |
+| MPPI | Completed | 7.45 | 5.02 | 47.63 |
+
+The runs used different finish tolerances. All four completed runs stopped within 15 cm of the finish. [Results and measurement notes](results/low_speed_physical_tracking/REPORT.md) · [CSV](results/low_speed_physical_tracking/trials.csv)
+
 ## Abstract
 
 This benchmark studies two questions on the 44.73 m Fitzpatrick circuit. How much tracking accuracy does each controller achieve for its computational cost? How reliably does each local planner guide the car around static obstacles, back onto its route, and to a stop? The experiments use a single Ackermann vehicle in F1TENTH Gym and hold the map, reference route, and finish criteria fixed within each comparison.
@@ -36,10 +50,6 @@ Tracking trials start from rest, either centered or displaced 0.10 m left or rig
 The choice of error metric affects the comparison. Linear MPC had a lower mean heading error than Pure Pursuit (1.83° versus 2.71°), while Pure Pursuit held the car closer to the reference line (2.31 versus 2.94 cm). Seeds vary MPPI sampling. With exact state feedback, repeated runs of deterministic controllers mainly provide additional timing measurements.
 
 A separate MPCC experiment lets the car choose its progress speed along the same route. All six simulations (three distinct initial poses, each repeated) reached the stopped finish, with zero collisions or boundary violations. Mean elapsed time including the finish dwell was **24.73 s**, mean per-trial lateral RMSE **2.08 cm**, and mean per-trial compute P95 **32.23 ms**. Six of 2,968 calls exceeded the 50 ms control period. This experiment uses a different speed objective from the five fixed-reference trackers and has no hardware timing validation. The first development solver hit its iteration limit on the centered start; the archived run used local route linearization and a smooth actuator response. [Trajectories](results/fitzpatrick_mpcc_20261121/figures/mpcc.png) · [Trial data](results/fitzpatrick_mpcc_20261121/trials.json) · [Development failure](results/fitzpatrick_mpcc_20261121/development/first_center/summary.json)
-
-### Low-speed physical tracking
-
-Low-speed trials on the physical car used a commanded moving speed of **0.6–1.0 m/s**. The report lists the latest successful run per controller, with terminal position error and onboard compute times. [Physical tracking report](results/low_speed_physical_tracking/REPORT.md) · [Trial data](results/low_speed_physical_tracking/trials.csv)
 
 ### Static obstacle avoidance
 
