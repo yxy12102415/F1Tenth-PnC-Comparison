@@ -18,7 +18,7 @@ PHYSICS_DT = .01
 class Route:
     """One standing-start, standing-finish lap, with unwrapped route progress."""
 
-    def __init__(self, path=ROUTE_CSV):
+    def __init__(self, path=ROUTE_CSV, *, speed_cap=None):
         route = np.genfromtxt(path, delimiter=",", names=True)
         self.xy = np.column_stack((route["x"], route["y"]))
         self.yaw = np.unwrap(route["yaw"])
@@ -28,6 +28,8 @@ class Route:
         self.edges = np.diff(self.xy, axis=0)
         self.edge_squared = np.sum(self.edges**2, axis=1)
         ds = np.diff(self.s)
+        if speed_cap is not None:
+            self.speed = self._bounded_profile(speed_cap, route["curvature_1pm"], ds)
         summed_speed = self.speed[:-1] + self.speed[1:]
         if np.any(ds <= 0) or np.any(summed_speed <= 0) or np.any(self.edge_squared <= 0):
             raise ValueError("Route must advance along nonzero segments with finite travel times")
@@ -36,6 +38,23 @@ class Route:
         self.segment_times = 2 * ds / summed_speed
         self.times = np.r_[0., np.cumsum(self.segment_times)]
         self.accel = np.diff(self.speed) / self.segment_times
+
+    @staticmethod
+    def _bounded_profile(cap, curvature, ds):
+        """Use the same curvature and acceleration limits for both speed bands."""
+        if not math.isfinite(cap) or not .7 <= cap <= 3.:
+            raise ValueError("Speed cap must be between 0.7 and 3.0 m/s")
+        if not np.isfinite(curvature).all() or np.any(ds <= 0):
+            raise ValueError("Speed profiling requires finite curvature and increasing distance")
+        # Lateral acceleration is v² times curvature. Work in squared speed so
+        # the forward and backward sweeps impose acceleration over distance.
+        speed_squared = np.minimum(cap**2, 1.0 / np.maximum(abs(curvature), 1e-12))
+        speed_squared[[0, -1]] = 0.
+        for i, distance in enumerate(ds, start=1):
+            speed_squared[i] = min(speed_squared[i], speed_squared[i-1] + 2 * 1.0 * distance)
+        for i in range(len(ds)-1, -1, -1):
+            speed_squared[i] = min(speed_squared[i], speed_squared[i+1] + 2 * .8 * ds[i])
+        return np.sqrt(speed_squared)
 
     def at_s(self, s):
         s = np.clip(s, 0, self.length)

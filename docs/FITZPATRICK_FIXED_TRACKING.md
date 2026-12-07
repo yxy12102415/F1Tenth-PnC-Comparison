@@ -21,9 +21,20 @@ The wrapper regenerates the clearance asset from the tracked map, builds the two
 
 The tested stack uses Python 3.10, classic `f110-gym==0.2.1`, `gym==0.19.0`, NumPy, SciPy, OSQP (tested with 0.6.3), Pillow, PyYAML and Matplotlib. The native backends require a C++14 compiler, Eigen, jsoncpp and the project's acados v0.4.0 build and native-Gym codegen environment. See [laptop build and Gym solver setup](SIM_SETUP.md). MPPI uses the local C++ CPU implementation in `takeover_sim/mppi_control.hpp`. The manifest records hashes of the controller and benchmark sources, native binary, map and route, including local changes.
 
+## Matched low- and high-speed trials
+
+Use three starts and one fixed seed to run each controller three times per speed band.
+
+```bash
+bash Code/sim_ws/run_fitz_tracking.sh --speed-cap 1 --cases center left right --seeds 11 --time-limit 65 --output /tmp/fitz_tracking_low
+bash Code/sim_ws/run_fitz_tracking.sh --speed-cap 3 --cases center left right --seeds 11 --time-limit 65 --output /tmp/fitz_tracking_high
+```
+
+With a supplied cap, the launcher rebuilds the shared speed reference from the same geometry and curvature. It limits reference lateral acceleration to 1.0 m/s² and reference acceleration and deceleration to 1.0 and 0.8 m/s², respectively. Both endpoints have zero reference speed. Each controller receives the selected command cap. The cap and the actual peak speed are reported separately. The explicit timeout is common to both bands.
+
 ## Driving task
 
-The speed reference comes from the CSV and peaks at 2 m/s. Progress is projected onto a local window in unwrapped route arclength so the coincident start and finish stay distinct. The 25 reference samples span 1.2 s from the current progress. Every method gets the same reference-generation rule. A delayed vehicle can continue tracking from its actual progress. Reference time is not a fixed external race clock.
+The default speed reference comes from the CSV and peaks at 2 m/s. Progress is projected onto a local window in unwrapped route arclength so the coincident start and finish stay distinct. The 25 reference samples span 1.2 s from the current progress. Every method gets the same reference-generation rule. A delayed vehicle can continue tracking from its actual progress. Reference time is not a fixed external race clock.
 
 Gym integrates at 100 Hz. New commands arrive every five physics steps (20 Hz). All trials start with zero velocity. Start conditions are centered, 0.10 m left with +4 degrees yaw, and 0.10 m right with -4 degrees yaw. Methods are shuffled within each start/seed block with a fixed schedule seed. The two default seeds (11, 29) vary MPPI sampling. Gym scan noise does not feed the controller. With exact state feedback, repeated deterministic-controller runs principally remeasure laptop execution time.
 
@@ -34,7 +45,7 @@ A finish requires at most 0.15 m remaining along the completed lap, at most 0.20
 - **Pure Pursuit** uses speed-dependent lookahead. **LQR** uses a speed-scheduled discrete Riccati gain with curvature feedforward. **Linear MPC** solves a 24-stage constrained linearized kinematic bicycle QP using OSQP with steering and steering-step bounds. These three Python simulation implementations share a speed controller which compensates for Gym speed response. Historical hardware runs used separate controller releases.
 - **NMPC** uses the native-Gym v8 joint controller and generated acados solver (acceleration of commanded speed and front steering). The benchmark selects active Gym braking for the timed stop. The real-vehicle profile keeps its physical coast policy. **MPPI** uses the existing native-Gym CPU controller (256 samples, two updates, 24 stages) to track the same reference without an opponent.
 - The observers use Gym pose, forward speed and yaw rate. Gym's exposed lateral-speed field is a zero placeholder. NMPC propagates a lateral-speed estimate internally, while the benchmark supplies MPPI with the reported field. The joint controllers also check their predicted footprint. These are comparisons of the specified tracking implementations.
-- All use a 2 m/s command cap and a 0.4189 rad steering limit. Benchmark settings request up to ±3 m/s² command acceleration/deceleration, 0.04 rad steering change per tick and 0.15 m/s² acceleration change per tick. The common speed servo and MPPI project speed back into its feasible interval at saturation. Actual command changes are available in the traces.
+- The default command cap is 2 m/s. All use a 0.4189 rad steering limit. Benchmark settings request up to ±3 m/s² command acceleration/deceleration, 0.04 rad steering change per tick and 0.15 m/s² acceleration change per tick. The common speed servo and MPPI project speed back into its feasible interval at saturation. Actual command changes are available in the traces.
 
 ## Optional contouring-control experiment
 

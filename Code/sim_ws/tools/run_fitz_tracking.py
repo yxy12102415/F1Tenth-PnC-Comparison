@@ -60,8 +60,10 @@ def wrap(x):
 
 
 @contextlib.contextmanager
-def controller(method, seed, folder, route=None, *, vehicle_envelope=False):
-    params = VEHICLE_PARAMS if vehicle_envelope else PARAMS
+def controller(method, seed, folder, route=None, *, vehicle_envelope=False, speed_cap=None):
+    params = dict(VEHICLE_PARAMS if vehicle_envelope else PARAMS)
+    if speed_cap is not None:
+        params["max_speed"] = speed_cap
     if method == "mpcc":
         from fitz_tracking_mpcc import ContouringController
         ctrl = ContouringController(route, params)
@@ -118,7 +120,7 @@ def controller(method, seed, folder, route=None, *, vehicle_envelope=False):
             (folder / "solver.log").unlink()
 
 
-def trial(route, method, case, seed, folder, timeout):
+def trial(route, method, case, seed, folder, timeout, *, speed_cap=None):
     folder.mkdir(parents=True)
     offset, angle = CASES[case]
     plant = Plant(route, initial_offset=offset, initial_heading=math.radians(angle), seed=seed)
@@ -128,8 +130,9 @@ def trial(route, method, case, seed, folder, timeout):
     samples, ticks_at_goal = [], 0
     reason, detail = "time_limit", ""
     failure_ms = None
+    command_cap = PARAMS["max_speed"] if speed_cap is None else speed_cap
     try:
-        with controller(method, seed, folder, route) as step:
+        with controller(method, seed, folder, route, speed_cap=speed_cap) as step:
             for _ in range(round(timeout / DT)):
                 if state["collision"] or state["boundary"]:
                     reason = "collision" if state["collision"] else "boundary"
@@ -140,7 +143,7 @@ def trial(route, method, case, seed, folder, timeout):
                     speed, steer, solver_ms = step(state, reference, route.length - s)
                     if not all(math.isfinite(x) for x in (speed, steer, solver_ms)):
                         raise ValueError("nonfinite control")
-                    if not (-1e-5 <= speed <= PARAMS["max_speed"] + 1e-5 and
+                    if not (-1e-5 <= speed <= command_cap + 1e-5 and
                             abs(steer) <= PARAMS["max_steer"] + 1e-5):
                         raise ValueError(f"out-of-range command {speed:.5f}, {steer:.5f}")
                 except (RuntimeError, ValueError, OSError) as exc:
@@ -174,6 +177,7 @@ def trial(route, method, case, seed, folder, timeout):
         writer.writerows(samples)
     result = dict(method=method, case=case, seed=seed, status=reason, detail=detail,
                   simulated_s=plant.sim_time, progress_m=float(s), collision=bool(state["collision"]), boundary=bool(state["boundary"]),
+                  speed_cap_mps=command_cap, peak_reference_speed_mps=float(route.speed.max()),
                   final_speed_mps=float(state["v"]), failed_call_ms=failure_ms,
                   final_distance_m=math.hypot(state["x"]-goal[0], state["y"]-goal[1]))
     if samples:
@@ -204,7 +208,7 @@ def aggregate(rows):
             continue
         good = [r for r in trials if r["status"] == "finished"]
         metrics = ("simulated_s", "cte_rmse_cm", "speed_rmse_mps", "steer_rate_rms_rad_s",
-                   "compute_p95_ms", "call_p95_ms", "heading_rmse_deg")
+                   "compute_p95_ms", "call_p95_ms", "heading_rmse_deg", "peak_actual_speed_mps")
         item = {"method":method, "finished":len(good), "total":len(trials),
                 "collisions":sum(t["collision"] for t in trials),
                 "boundary_violations":sum(t["boundary"] for t in trials),
@@ -248,7 +252,10 @@ def main():
     parser.add_argument("--output", type=Path, default=SIM / "results/fitz_tracking" /
                         datetime.now().strftime("%Y%m%d_%H%M%S_%f"))
     parser.add_argument("--time-limit", type=float, default=55.)
+    parser.add_argument("--speed-cap", type=float, help="Reprofile the route with this command cap in m/s")
     args = parser.parse_args()
+    if args.speed_cap is not None and not .7 <= args.speed_cap <= 3.:
+        parser.error("--speed-cap must be between 0.7 and 3.0 m/s")
     if min(args.seeds) < 0 or not math.isfinite(args.time_limit) or args.time_limit < DT:
         parser.error("specify nonnegative seeds and a positive simulation duration")
     for values in (args.seeds, args.methods, args.cases):
@@ -256,7 +263,10 @@ def main():
             parser.error("duplicate method, case or seed")
     out = args.output.resolve()
     out.mkdir(parents=True, exist_ok=False)
-    route = Route()
+    route = Route(speed_cap=args.speed_cap)
+    params = dict(PARAMS)
+    if args.speed_cap is not None:
+        params["max_speed"] = args.speed_cap
     order_rng = random.Random(20261120)
     order = []
     for seed in args.seeds:
@@ -279,11 +289,15 @@ def main():
         packages.append("casadi")
     gym_module = Path(inspect.getfile(f110_gym)).resolve().parent
     save(out/"manifest.json", dict(route_length_m=route.length, control_dt_s=DT, physics_dt_s=.01,
-         method_order=order, cases_offset_m_heading_deg=CASES, params=PARAMS, end=END,
+         method_order=order, cases_offset_m_heading_deg=CASES, params=params, end=END,
+         peak_reference_speed_mps=float(route.speed.max()),
+         reference_speed_profile=("archived_csv" if args.speed_cap is None
+                                  else dict(max_lateral_accel_mps2=1., max_accel_mps2=1., max_decel_mps2=.8)),
          gym_git=git_revision(gym_module),
          gym_package=f110_gym.__name__, observer="Gym pose and longitudinal speed / yaw rate",
          reference_policy="project current position onto unwrapped arc; read shared 25-stage reference; stopped finish",
-         mpcc_progress_policy="geometry only; free virtual progress speed, 2 m/s cap, standing finish" if "mpcc" in args.methods else None,
+         mpcc_progress_policy=("geometry only; free virtual progress speed, standing finish"
+                               if "mpcc" in args.methods else None),
          noise="no injected pose noise; seeds vary MPPI sampling",
          sim_timeout_s=args.time_limit, measured_budget_ms=BUDGET_MS, platform=platform.platform(),
          python=sys.version, commit=git_revision(REPO),
@@ -292,7 +306,8 @@ def main():
     print(f"Output: {out}", flush=True)
     rows = []
     for method, case, seed in order:
-        row = trial(route, method, case, seed, out/f"{method}_{case}_{seed}", args.time_limit)
+        row = trial(route, method, case, seed, out/f"{method}_{case}_{seed}", args.time_limit,
+                    speed_cap=args.speed_cap)
         rows.append(row)
         print(f"{method:10s} {case:6s} {seed:3d}: {row['status']}  "
               f"{row['progress_m']:.2f} m  {row['simulated_s']:.2f} s  {row['detail']}",flush=True)
