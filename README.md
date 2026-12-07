@@ -39,7 +39,7 @@ A separate MPCC experiment lets the car choose its progress speed along the same
 
 ### Low-speed physical tracking
 
-The five fixed-route trackers also ran on the physical car at a commanded moving speed of **0.6–1.0 m/s**. The pilot results include recorded completions, early stops and no-start attempts, with terminal position error and onboard compute times. [Physical tracking report](results/low_speed_physical_tracking/REPORT.md) · [Per-attempt data](results/low_speed_physical_tracking/trials.csv)
+Low-speed trials on the physical car used a commanded moving speed of **0.6–1.0 m/s**. The report lists the latest successful run per controller, with terminal position error and onboard compute times. [Physical tracking report](results/low_speed_physical_tracking/REPORT.md) · [Trial data](results/low_speed_physical_tracking/trials.csv)
 
 ### Static obstacle avoidance
 
