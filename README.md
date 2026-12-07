@@ -2,17 +2,17 @@
 
 ## Low-speed real-vehicle results
 
-Two batches at **0.6–1.0 m/s**, with one selected run per controller in each batch. The table averages the two per-run measurements.
+Three batches at **0.6–1.0 m/s**, with one selected run per controller in each batch. The table averages the three per-run measurements.
 
 | Controller | Within 25 cm | Mean final distance (cm) | Mean cross-track RMSE (cm) | Mean compute P95 (ms) |
 |---|---:|---:|---:|---:|
-| Pure Pursuit | 2/2 | 9.00 | 5.07 | 22.52 |
-| LQR | 2/2 | 10.48 | 7.62 | 22.22 |
-| Linear MPC | 2/2 | 20.52 | 9.40 | 64.01 |
-| NMPC | 2/2 | 9.94 | 4.77 | 41.14 |
-| MPPI | 2/2 | 10.36 | 5.33 | 47.30 |
+| Pure Pursuit | 3/3 | 8.93 | 5.09 | 21.35 |
+| LQR | 3/3 | 7.90 | 7.09 | 21.77 |
+| Linear MPC | 3/3 | 20.02 | 8.94 | 63.36 |
+| NMPC | 3/3 | 9.59 | 4.83 | 38.04 |
+| MPPI | 3/3 | 9.76 | 5.46 | 45.84 |
 
-All ten selected runs stopped within 25 cm of the finish. The first Linear MPC result was re-evaluated under this common criterion. [Measurement notes](results/low_speed_physical_tracking/REPORT.md) · [Values from both batches](results/low_speed_physical_tracking/trials.csv)
+All fifteen selected runs stopped within 25 cm of the finish. The first Linear MPC result was re-evaluated under this common criterion. [Measurement notes](results/low_speed_physical_tracking/REPORT.md) · [Values from all three batches](results/low_speed_physical_tracking/trials.csv)
 
 ## Abstract
 

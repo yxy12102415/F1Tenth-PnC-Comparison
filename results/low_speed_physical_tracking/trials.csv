@@ -9,3 +9,8 @@ batch,controller,logged_outcome,within_common_25cm_at_finish,endpoint_measuremen
 2,linear_mpc,completed,true,at_confirmed_standstill,20.02,8.83,20.23,64.38,80.47,187,25,50,200
 2,nmpc,completed,true,at_confirmed_standstill,7.16,5.34,10.83,42.12,65.63,245,25,50,200
 2,mppi,completed,true,at_confirmed_standstill,13.27,5.64,10.42,46.97,62.62,221,25,50,200
+3,pp,completed,true,at_confirmed_standstill,8.79,5.13,13.46,19.01,23.58,211,25,50,200
+3,lqr,completed,true,at_confirmed_standstill,2.75,6.05,14.51,20.87,29.76,211,25,50,200
+3,linear_mpc,completed,true,at_confirmed_standstill,19.03,8.04,18.36,62.07,73.76,186,25,50,200
+3,nmpc,completed,true,at_confirmed_standstill,8.89,4.94,9.10,31.85,43.31,207,25,50,200
+3,mppi,completed,true,at_confirmed_standstill,8.56,5.71,13.38,42.91,52.90,214,25,50,200
