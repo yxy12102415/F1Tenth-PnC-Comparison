@@ -18,38 +18,20 @@ All ten selected runs stopped within 25 cm of the finish. The first Linear MPC r
 
 This benchmark studies two questions on the 44.73 m Fitzpatrick circuit. How much tracking accuracy does each controller achieve for its computational cost? How reliably does each local planner guide the car around static obstacles, back onto its route, and to a stop? The experiments use a single Ackermann vehicle in F1TENTH Gym and hold the map, reference route, and finish criteria fixed within each comparison.
 
-Each of the five tracking controllers completed six of six trials. Nonlinear model predictive control (NMPC) achieved the lowest mean cross-track error at **1.79 cm**. Pure Pursuit achieved **2.31 cm** with the lowest controller runtime. In the obstacle experiment, the five planning and control configurations completed **112 of 120 trials**. Hybrid A* and the car-like timed elastic band completed all 24 trials assigned to each. These figures describe the tested route, speeds, and obstacle layouts. [Controller results](results/fitzpatrick_tracking_20261120/comparison.csv) · [Planning trial records](results/fitzpatrick_local_design_20261120/campaign/trials.json)
+All five controllers completed three of three trials at each command cap, **1.0 m/s** and **3.0 m/s**. NMPC had the lowest mean cross-track RMSE at both speeds, **1.48 cm** and **1.96 cm**, respectively. Pure Pursuit had the shortest mean controller compute P95 at both speeds. In the obstacle experiment, the five planning and control configurations completed **112 of 120 trials**. Hybrid A* and the car-like timed elastic band completed all 24 trials assigned to each. [Controller results](results/fitzpatrick_tracking_speed_bands/REPORT.md) · [Planning trial records](results/fitzpatrick_local_design_20261120/campaign/trials.json)
 
 ## Experimental design
 
-The simulator advances vehicle dynamics at **100 Hz** and updates control at **20 Hz**. The route speed reference peaks at **2.0 m/s**. A successful lap includes a stop at the finish. The obstacle experiment also requires the vehicle to return to the reference route after avoidance.
+The simulator advances vehicle dynamics at **100 Hz** and updates control at **20 Hz**. The fixed-route tracking trials use **1.0 m/s** and **3.0 m/s** command caps. The static avoidance trials use a speed reference that peaks at **2.0 m/s**. A successful lap includes a stop at the finish. The obstacle experiment also requires the vehicle to return to the reference route after avoidance.
 
 | Experiment | What varies | What the vehicle observes | Trials |
 |---|---|---|---:|
-| Fixed-route tracking | Five controllers, three start poses, two seeds | Simulator vehicle state and a common route and speed reference | 30 |
+| Fixed-route tracking | Five controllers, three start poses, two speed caps | Simulator vehicle state and a common route and speed reference within each band | 30 |
 | Static obstacle avoidance | Five local planning configurations, eight layouts, three seeds | Simulator ego pose, the known background map, and obstacle estimates from noisy LiDAR scans | 120 |
 
 Tracking trials start from rest, either centered or displaced 0.10 m left or right with a corresponding 4° heading offset. In the avoidance trials, obstacle ground truth is used for scene generation and independent clearance scoring. The planner receives the scan-derived estimates. Hybrid A*, Frenet lattice, kinematic RRT*, and the car-like timed elastic band (TEB) provide references to NMPC. The Ackermann dynamic window approach (DWA) selects speed and steering directly. The avoidance results therefore measure each complete planning and control configuration. [Tracking protocol](docs/FITZPATRICK_FIXED_TRACKING.md) · [Planning protocol](docs/FITZPATRICK_LOCAL_PLANNING.md)
 
 ## Results
-
-### Fixed-route tracking
-
-| Controller | Completed | Cross-track RMSE (cm) | Heading RMSE (°) | Compute P95 (ms) |
-|---|---:|---:|---:|---:|
-| Pure Pursuit | 6/6 | 2.31 | 2.71 | 0.123 |
-| Linear quadratic regulator (LQR) | 6/6 | 2.76 | 2.00 | 0.132 |
-| Linear MPC | 6/6 | 2.94 | 1.83 | 0.349 |
-| Nonlinear MPC | 6/6 | 1.79 | 1.71 | 1.306 |
-| Model predictive path integral control (MPPI) | 6/6 | 2.23 | 2.07 | 2.845 |
-
-![Cross-track error versus controller computation time for all five controllers. NMPC has the lowest mean error and Pure Pursuit the shortest mean per-trial P95 time.](docs/figures/tracking_accuracy_runtime.svg)
-
-*Figure 1. Each open circle represents one trial. Each diamond marks the arithmetic mean of that controller’s six trial values. Lower is more accurate and farther left is faster. The horizontal axis uses a logarithmic scale. Runtime is the 95th percentile of controller computation within each trial, measured on an AMD Ryzen 9 5900HX. It excludes simulator physics and interprocess communication.* [Trial-level measurements](results/fitzpatrick_tracking_20261120/trials.json) · [Trajectory plots](results/fitzpatrick_tracking_20261120/figures/)
-
-The choice of error metric affects the comparison. Linear MPC had a lower mean heading error than Pure Pursuit (1.83° versus 2.71°), while Pure Pursuit held the car closer to the reference line (2.31 versus 2.94 cm). Seeds vary MPPI sampling. With exact state feedback, repeated runs of deterministic controllers mainly provide additional timing measurements.
-
-A separate MPCC experiment lets the car choose its progress speed along the same route. All six simulations (three distinct initial poses, each repeated) reached the stopped finish, with zero collisions or boundary violations. Mean elapsed time including the finish dwell was **24.73 s**, mean per-trial lateral RMSE **2.08 cm**, and mean per-trial compute P95 **32.23 ms**. Six of 2,968 calls exceeded the 50 ms control period. This experiment uses a different speed objective from the five fixed-reference trackers and has no hardware timing validation. The first development solver hit its iteration limit on the centered start; the archived run used local route linearization and a smooth actuator response. [Trajectories](results/fitzpatrick_mpcc_20261121/figures/mpcc.png) · [Trial data](results/fitzpatrick_mpcc_20261121/trials.json) · [Development failure](results/fitzpatrick_mpcc_20261121/development/first_center/summary.json)
 
 ### Fitzpatrick low- and high-speed simulation
 
@@ -71,6 +53,10 @@ Peak actual speed uses all scheduled runs. The error and timing columns average 
 
 [Map PNG](Code/sim_ws/src/f1tenth_gym_ros/maps/Fitzpatrick_sim.png) · [ROS map YAML](Code/sim_ws/src/f1tenth_gym_ros/maps/Fitzpatrick_sim.yaml)
 
+### Free-progress MPCC
+
+A separate MPCC experiment lets the car choose its progress speed along the same route. All six simulations (three distinct initial poses, each repeated) reached the stopped finish, with zero collisions or boundary violations. Mean elapsed time including the finish dwell was **24.73 s**, mean per-trial lateral RMSE **2.08 cm**, and mean per-trial compute P95 **32.23 ms**. Six of 2,968 calls exceeded the 50 ms control period. This experiment uses a different speed objective from the five fixed-reference trackers and has no hardware timing validation. The first development solver hit its iteration limit on the centered start; the archived run used local route linearization and a smooth actuator response. [Trajectories](results/fitzpatrick_mpcc_20261121/figures/mpcc.png) · [Trial data](results/fitzpatrick_mpcc_20261121/trials.json) · [Development failure](results/fitzpatrick_mpcc_20261121/development/first_center/summary.json)
+
 ### Static obstacle avoidance
 
 Each cell gives the number of successful runs out of **three**. A and B are two separate sites for 0.10 m obstacles. The matched layouts use 0.40 m cylinders. Each staggered layout adds a second cylinder 2.50 m downstream on the opposite side of the line. Left and right are relative to travel direction. [Layout map and dimensions](results/fitzpatrick_local_design_20261120/layout.png)
@@ -85,7 +71,7 @@ Each cell gives the number of successful runs out of **three**. A and B are two 
 
 ![Frenet lattice trajectories passing between the two staggered obstacles on the Fitzpatrick straight and returning to the dashed reference line.](results/fitzpatrick_local_design_20261120/campaign/figures/lattice_stagger_left_first_detail.png)
 
-*Figure 2. Frenet lattice on the left-first stagger. Black discs mark the obstacles, the dashed line is the global reference, and the dotted line is the accepted plan for seed 11. The three simulated vehicle trajectories nearly coincide. All three runs passed.* [Per-layout results and figures](results/fitzpatrick_local_design_20261120/campaign/REPORT.md)
+*Frenet lattice on the left-first stagger. Black discs mark the obstacles, the dashed line is the global reference, and the dotted line is the accepted plan for seed 11. The three simulated vehicle trajectories nearly coincide. All three runs passed.* [Per-layout results and figures](results/fitzpatrick_local_design_20261120/campaign/REPORT.md)
 
 The staggered layouts exposed a difference hidden by the single-obstacle results. RRT* completed all six matched single-obstacle trials, then completed two of six when a second obstacle was added. Across all methods, the eight unsuccessful runs comprised **six controller rejections, one planner rejection, and one missed return to the reference route**. No collision or boundary violation was recorded before those trials terminated. [Paired layout results](results/fitzpatrick_local_design_20261120/campaign/paired_layouts.csv) · [All trial outcomes](results/fitzpatrick_local_design_20261120/campaign/trials.json)
 
@@ -103,11 +89,11 @@ Use Ubuntu 22.04 x86-64 and Python 3.10. Install the system packages listed in t
 
 ```bash
 bash tools/setup_sim.sh
-bash Code/sim_ws/run_fitz_tracking.sh                       # 30 controller trials
+bash Code/sim_ws/run_fitz_tracking.sh --speed-cap 1 --cases center left right --seeds 11 --time-limit 65 --output /tmp/fitz_tracking_low
+bash Code/sim_ws/run_fitz_tracking.sh --speed-cap 3 --cases center left right --seeds 11 --time-limit 65 --output /tmp/fitz_tracking_high
 bash Code/sim_ws/run_fitz_tracking.sh --methods mpcc        # separate free-progress experiment
 bash Code/sim_ws/run_fitz_local.sh --seeds 11 29 47          # 120 planning trials
 bash Code/sim_ws/run_fitz_local.sh --gui                    # inspect a maneuver
-.deps/sim_env/bin/python tools/plot_tracking_tradeoff.py    # regenerate Figure 1
 ```
 
-The planning launcher saves successes and failures and returns a nonzero exit status when a scheduled trial fails. Trial traces, scenario definitions, and environment checksums are available for independent replay. [Tracking archive](results/fitzpatrick_tracking_20261120/) · [Planning archive](results/fitzpatrick_local_design_20261120/) · [Reproduction files](results/fitzpatrick_local_design_20261120/reproduction/)
+The planning launcher saves successes and failures and returns a nonzero exit status when a scheduled trial fails. Trial traces, scenario definitions, and environment checksums are available for independent replay. [Tracking results and manifests](results/fitzpatrick_tracking_speed_bands/) · [Planning archive](results/fitzpatrick_local_design_20261120/) · [Reproduction files](results/fitzpatrick_local_design_20261120/reproduction/)
