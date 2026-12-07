@@ -65,6 +65,12 @@ We ran three matched starts per controller at **1.0 m/s** and **3.0 m/s** comman
 
 Peak actual speed uses all scheduled runs. The error and timing columns average completed runs. The command caps and stopped-finish criterion are defined in the [tracking protocol](docs/FITZPATRICK_FIXED_TRACKING.md#matched-low--and-high-speed-trials).
 
+#### Fitzpatrick map
+
+![Fitzpatrick occupancy map used for both simulation speed bands](Code/sim_ws/src/f1tenth_gym_ros/maps/Fitzpatrick_sim.png)
+
+[Map PNG](Code/sim_ws/src/f1tenth_gym_ros/maps/Fitzpatrick_sim.png) · [ROS map YAML](Code/sim_ws/src/f1tenth_gym_ros/maps/Fitzpatrick_sim.yaml)
+
 ### Static obstacle avoidance
 
 Each cell gives the number of successful runs out of **three**. A and B are two separate sites for 0.10 m obstacles. The matched layouts use 0.40 m cylinders. Each staggered layout adds a second cylinder 2.50 m downstream on the opposite side of the line. Left and right are relative to travel direction. [Layout map and dimensions](results/fitzpatrick_local_design_20261120/layout.png)
