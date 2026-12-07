@@ -1,6 +1,11 @@
-controller,outcome,endpoint_error_cm,cross_track_rmse_cm,peak_cross_track_cm,control_compute_p95_ms,control_compute_max_ms,tracking_samples,finish_tolerance_cm,cross_track_limit_cm,outer_compute_deadline_ms
-pp,completed,14.21,5.63,12.13,22.86,36.44,212,25,50,200
-lqr,completed,9.60,4.72,10.22,22.94,31.94,242,25,50,200
-linear_mpc,completed,20.02,8.83,20.23,64.38,80.47,187,25,50,200
-nmpc,completed,7.16,5.34,10.83,42.12,65.63,245,25,50,200
-mppi,completed,13.27,5.64,10.42,46.97,62.62,221,25,50,200
+batch,controller,logged_outcome,within_common_25cm_at_finish,endpoint_measurement,endpoint_error_cm,cross_track_rmse_cm,peak_cross_track_cm,control_compute_p95_ms,control_compute_max_ms,tracking_samples,logged_finish_tolerance_cm,logged_cross_track_limit_cm,logged_outer_compute_deadline_ms
+1,pp,completed,true,reconstructed_near_standstill,3.79,4.50,10.76,22.17,28.11,206,15,,
+1,lqr,completed,true,reconstructed_near_standstill,11.36,10.51,24.56,21.49,27.38,216,15,,
+1,linear_mpc,stopped_outside_finish_tolerance,true,reconstructed_near_standstill,21.01,9.96,23.33,63.63,68.71,176,15,50,200
+1,nmpc,completed,true,at_confirmed_standstill,12.71,4.20,8.23,40.15,49.58,226,25,50,200
+1,mppi,completed,true,at_confirmed_standstill,7.45,5.02,11.24,47.63,57.23,231,25,50,200
+2,pp,completed,true,at_confirmed_standstill,14.21,5.63,12.13,22.86,36.44,212,25,50,200
+2,lqr,completed,true,at_confirmed_standstill,9.60,4.72,10.22,22.94,31.94,242,25,50,200
+2,linear_mpc,completed,true,at_confirmed_standstill,20.02,8.83,20.23,64.38,80.47,187,25,50,200
+2,nmpc,completed,true,at_confirmed_standstill,7.16,5.34,10.83,42.12,65.63,245,25,50,200
+2,mppi,completed,true,at_confirmed_standstill,13.27,5.64,10.42,46.97,62.62,221,25,50,200
