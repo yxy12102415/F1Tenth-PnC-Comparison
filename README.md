@@ -37,6 +37,10 @@ The choice of error metric affects the comparison. Linear MPC had a lower mean h
 
 A separate MPCC experiment lets the car choose its progress speed along the same route. All six simulations (three distinct initial poses, each repeated) reached the stopped finish, with zero collisions or boundary violations. Mean elapsed time including the finish dwell was **24.73 s**, mean per-trial lateral RMSE **2.08 cm**, and mean per-trial compute P95 **32.23 ms**. Six of 2,968 calls exceeded the 50 ms control period. This experiment uses a different speed objective from the five fixed-reference trackers and has no hardware timing validation. The first development solver hit its iteration limit on the centered start; the archived run used local route linearization and a smooth actuator response. [Trajectories](results/fitzpatrick_mpcc_20261121/figures/mpcc.png) · [Trial data](results/fitzpatrick_mpcc_20261121/trials.json) · [Development failure](results/fitzpatrick_mpcc_20261121/development/first_center/summary.json)
 
+### Low-speed physical tracking
+
+The five fixed-route trackers also ran on the physical car at a commanded moving speed of **0.6–1.0 m/s**. The pilot results include recorded completions, early stops and no-start attempts, with terminal position error and onboard compute times. [Physical tracking report](results/low_speed_physical_tracking/REPORT.md) · [Per-attempt data](results/low_speed_physical_tracking/trials.csv)
+
 ### Static obstacle avoidance
 
 Each cell gives the number of successful runs out of **three**. A and B are two separate sites for 0.10 m obstacles. The matched layouts use 0.40 m cylinders. Each staggered layout adds a second cylinder 2.50 m downstream on the opposite side of the line. Left and right are relative to travel direction. [Layout map and dimensions](results/fitzpatrick_local_design_20261120/layout.png)
@@ -57,7 +61,7 @@ The staggered layouts exposed a difference hidden by the single-obstacle results
 
 ## Embedded evaluation and limitations
 
-On a Jetson Xavier NX, all ten methods produced valid outputs at all eight timestamps of a clear-track synthetic replay. In the obstacle replay, Hybrid A*, Frenet lattice, RRT*, and TEB took approximately **185, 73, 179, and 238 ms**, respectively, on their first active replan in the ten-method run. Each exceeded the **50 ms** control period, and the interface rejected its output. DWA returned valid outputs at all eight timestamps. These short replays measure computation and interface behavior on the target processor. Closed-loop vehicle evaluation of the ten benchmark configurations remains pending. [Jetson measurements](results/jetson_interface_20261120/replay_summary.json) · [Vehicle interface and capture procedure](vehicle_interface/README.md)
+On a Jetson Xavier NX, all ten methods produced valid outputs at all eight timestamps of a clear-track synthetic replay. In the obstacle replay, Hybrid A*, Frenet lattice, RRT*, and TEB took approximately **185, 73, 179, and 238 ms**, respectively, on their first active replan in the ten-method run. Each exceeded the **50 ms** control period, and the interface rejected its output. DWA returned valid outputs at all eight timestamps. These short replays measure computation and interface behavior on the target processor. [Jetson measurements](results/jetson_interface_20261120/replay_summary.json) · [Vehicle interface and capture procedure](vehicle_interface/README.md)
 
 The campaigns use one mapped circuit, simulator ego pose, and three seeds per obstacle layout. The completion counts characterize these cases. A broader estimate of robustness would require additional tracks, localization errors, and repeated physical trials.
 
