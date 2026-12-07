@@ -1,0 +1,159 @@
+{
+  "route_length_m": 44.73153929638099,
+  "control_dt_s": 0.05,
+  "physics_dt_s": 0.01,
+  "method_order": [
+    [
+      "linear_mpc",
+      "center",
+      11
+    ],
+    [
+      "pp",
+      "center",
+      11
+    ],
+    [
+      "lqr",
+      "center",
+      11
+    ],
+    [
+      "mppi",
+      "center",
+      11
+    ],
+    [
+      "nmpc",
+      "center",
+      11
+    ],
+    [
+      "linear_mpc",
+      "left",
+      11
+    ],
+    [
+      "mppi",
+      "left",
+      11
+    ],
+    [
+      "pp",
+      "left",
+      11
+    ],
+    [
+      "nmpc",
+      "left",
+      11
+    ],
+    [
+      "lqr",
+      "left",
+      11
+    ],
+    [
+      "linear_mpc",
+      "right",
+      11
+    ],
+    [
+      "pp",
+      "right",
+      11
+    ],
+    [
+      "nmpc",
+      "right",
+      11
+    ],
+    [
+      "mppi",
+      "right",
+      11
+    ],
+    [
+      "lqr",
+      "right",
+      11
+    ]
+  ],
+  "cases_offset_m_heading_deg": {
+    "center": [
+      0.0,
+      0.0
+    ],
+    "left": [
+      0.1,
+      4.0
+    ],
+    "right": [
+      -0.1,
+      -4.0
+    ]
+  },
+  "params": {
+    "dt": 0.05,
+    "wheelbase": 0.3302,
+    "max_speed": 3.0,
+    "max_accel": 3.0,
+    "max_decel": 3.0,
+    "max_steer": 0.4189,
+    "max_steer_rate": 0.8,
+    "max_accel_step": 0.15
+  },
+  "end": {
+    "remaining_m": 0.15,
+    "distance_m": 0.2,
+    "yaw_rad": 0.18,
+    "speed_mps": 0.1,
+    "dwell_s": 0.5
+  },
+  "peak_reference_speed_mps": 3.0,
+  "reference_speed_profile": {
+    "max_lateral_accel_mps2": 1.0,
+    "max_accel_mps2": 1.0,
+    "max_decel_mps2": 0.8
+  },
+  "gym_git": "4fdb9c7e6fb7c701290f4dc18377d07c1681724f",
+  "gym_package": "f110_gym",
+  "observer": "Gym pose and longitudinal speed / yaw rate",
+  "reference_policy": "project current position onto unwrapped arc; read shared 25-stage reference; stopped finish",
+  "mpcc_progress_policy": null,
+  "noise": "no injected pose noise; seeds vary MPPI sampling",
+  "sim_timeout_s": 65.0,
+  "measured_budget_ms": 45.0,
+  "platform": "Linux-5.10.104-tegra-aarch64-with-glibc2.29",
+  "python": "3.8.10 (default, Nov 22 2023, 10:22:35) \n[GCC 9.4.0]",
+  "commit": "6069cdb331fa4a80c449a7b5c7786c636d8d0b27",
+  "versions": {
+    "gym": "0.19.0",
+    "f110-gym": "0.2.1",
+    "numpy": "1.24.4",
+    "scipy": "1.10.1",
+    "osqp": "0.6.3"
+  },
+  "sha256": {
+    "real_vehicle/routes/Fitzpatrick_fixed_start_arc_straight_v2_speed_profile.csv": "f01017527f0cc78069d57db0396b63269b4007e7d8e15c6899e2c936612895d4",
+    "Code/sim_ws/run_fitz_tracking.sh": "c0550e4911f927a1ecc4fd4730347554296a9f0c9a93504f7bac8c25bf5c3899",
+    "real_vehicle/candidate_cpp_gpu_20260909/ground_fitzpatrick_joint_20260927_v8/src/cpp_frenet/core.hpp": "2f7755c9fd5552e710b64acd2de5979986abd8044b21653e86dc7f9f16c2ec8c",
+    "real_vehicle/candidate_cpp_gpu_20260909/ground_fitzpatrick_joint_20260927_v8/src/cpp_frenet/joint_control.hpp": "df32aa7d9ff685775850532e0fbf65ec136ed16052b3e4dca3f29906cd8a013a",
+    "real_vehicle/candidate_cpp_gpu_20260909/ground_fitzpatrick_joint_20260927_v8/src/cpp_frenet/perception.hpp": "4fdcc06b34a2d376374be714fb74d0a67016352e2b1ea3f5eeb20c7a82b4370a",
+    "real_vehicle/candidate_cpp_gpu_20260909/ground_fitzpatrick_joint_20260927_v8/src/cpp_frenet/tracker.hpp": "3765fd72f1771e3d48ef88a09d23b19dd713fcdfc37e01da8a5af6192050b4be",
+    "Code/sim_ws/src/takeover_sim/include/takeover_sim/dynamic_overtaking.hpp": "cb6ca005f00f215869750df0dc502900bad995c18905b6381a59fe9bab7e54bc",
+    "Code/sim_ws/src/f1tenth_gym_ros/maps/Fitzpatrick_sim.png": "4f4ca3409bce71caed53d0151646d3827345658ae1589fb6a939f845752e8990",
+    "Code/sim_ws/src/f1tenth_gym_ros/maps/Fitzpatrick_sim.yaml": "aecade55f02f1d6e43fd832120d266a8dcab377d554adaeb10b1ac3efdd784f8",
+    "Code/sim_ws/tools/build_fitz_tracking_joint.sh": "41e2fc5f12295d648b1a780a827e55e904d74f0214e29268a4a5862a038055d2",
+    "Code/sim_ws/tools/fitz_tracking_classic.py": "16dc19b5cdaf8117e9e0e7e8c12b7346985dc85ee434c818854478e463a99af3",
+    "Code/sim_ws/tools/fitz_tracking_joint.cpp": "ad06f06568c65a8598a61008d0e77f41cce0bec6fe5e8da396807b089b49e262",
+    "Code/sim_ws/tools/fitz_tracking_mpcc.py": "359387b16c626837da527010ecf292756010b0ee89c2c6836087757caa44a446",
+    "Code/sim_ws/tools/fitz_tracking_plant.py": "97fa1e7cd60dc1b5af11d1ae6d7f9882a9e8100b21146c2df9d4720c49dc21bc",
+    "Code/sim_ws/tools/run_fitz_tracking.py": "dfdb05eaf408a252eede17291e3cd7a34e7e0fcb64f6408d5d92a89445e51845",
+    "Code/sim_ws/src/takeover_sim/include/takeover_sim/mppi_control.hpp": "068b5dcfcb30bc852ff29d7c7478a5e68e50a2ac2430ffe13c241a60e44beecf",
+    "real_vehicle/candidate_cpp_gpu_20260909/ground_fitzpatrick_joint_20260927_v8/generate_joint_solver.py": "b3390fa120fc51232a5ed46fa1de0d4c2aef9bf7b973c0fe70a99e30a70356e2",
+    "Code/sim_ws/takeover_assets/Fitzpatrick_sim.json": "99686b489834a7f6da1d09faeb8c96baeaed996a389c494ddf1fd9c55988a0a3",
+    "Code/sim_ws/build/fitz_tracking/fitz_tracking_joint": "8cc91aea40f99845b27252b9bf622f520002a5e9d80cb77f23de64e64c24d940"
+  },
+  "matching_benchmark_code_commit": "61004db1ce7721ca5f48e7b79fb914aa5f97a07d"
+}

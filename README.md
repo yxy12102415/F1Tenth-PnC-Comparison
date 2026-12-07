@@ -51,6 +51,20 @@ The choice of error metric affects the comparison. Linear MPC had a lower mean h
 
 A separate MPCC experiment lets the car choose its progress speed along the same route. All six simulations (three distinct initial poses, each repeated) reached the stopped finish, with zero collisions or boundary violations. Mean elapsed time including the finish dwell was **24.73 s**, mean per-trial lateral RMSE **2.08 cm**, and mean per-trial compute P95 **32.23 ms**. Six of 2,968 calls exceeded the 50 ms control period. This experiment uses a different speed objective from the five fixed-reference trackers and has no hardware timing validation. The first development solver hit its iteration limit on the centered start; the archived run used local route linearization and a smooth actuator response. [Trajectories](results/fitzpatrick_mpcc_20261121/figures/mpcc.png) · [Trial data](results/fitzpatrick_mpcc_20261121/trials.json) · [Development failure](results/fitzpatrick_mpcc_20261121/development/first_center/summary.json)
 
+### Fitzpatrick low- and high-speed simulation
+
+We ran three matched starts per controller at **1.0 m/s** and **3.0 m/s** command caps. The low-speed set finished **15/15** trials and the high-speed set finished **15/15**. [Speed comparison report](results/fitzpatrick_tracking_speed_bands/REPORT.md) · [All 30 trials](results/fitzpatrick_tracking_speed_bands/trials.csv)
+
+| Controller | Low finished | High finished | Peak speed low / high (m/s) | Mean cross-track RMSE low / high (cm) | Mean compute P95 low / high (ms) |
+|---|---:|---:|---:|---:|---:|
+| Pure Pursuit | 3/3 | 3/3 | 1.00 / 3.00 | 2.09 / 2.49 | 0.76 / 0.75 |
+| LQR | 3/3 | 3/3 | 1.00 / 3.00 | 2.66 / 2.96 | 0.82 / 0.86 |
+| Linear MPC | 3/3 | 3/3 | 1.00 / 3.00 | 2.85 / 3.15 | 2.11 / 2.35 |
+| NMPC | 3/3 | 3/3 | 1.00 / 3.00 | 1.48 / 1.96 | 7.13 / 7.02 |
+| MPPI | 3/3 | 3/3 | 0.99 / 2.99 | 2.52 / 2.49 | 14.91 / 15.40 |
+
+Peak actual speed uses all scheduled runs. The error and timing columns average completed runs. The command caps and stopped-finish criterion are defined in the [tracking protocol](docs/FITZPATRICK_FIXED_TRACKING.md#matched-low--and-high-speed-trials).
+
 ### Static obstacle avoidance
 
 Each cell gives the number of successful runs out of **three**. A and B are two separate sites for 0.10 m obstacles. The matched layouts use 0.40 m cylinders. Each staggered layout adds a second cylinder 2.50 m downstream on the opposite side of the line. Left and right are relative to travel direction. [Layout map and dimensions](results/fitzpatrick_local_design_20261120/layout.png)
