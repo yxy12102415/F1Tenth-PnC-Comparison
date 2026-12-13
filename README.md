@@ -1,5 +1,21 @@
 # F1TENTH Planning and Control Comparison
 
+## High-speed real-vehicle results
+
+Four of the five controllers completed a lap on their **latest attempt**. The command cap was **3.0 m/s** and the route reference peaked at **2.73 m/s**. The finish criterion required a completed lap and a stop within **50 cm** of the endpoint.
+
+| Controller | Result | Peak wheel speed (m/s) | Final distance (cm) | Cross-track RMSE (cm) | Compute P95 (ms) |
+|---|---|---:|---:|---:|---:|
+| Pure Pursuit | Completed | 2.773 | 19.42 | 6.82 | 37.70 |
+| LQR | Completed | 2.774 | 24.34 | 6.92 | 38.44 |
+| Linear MPC | Stopped early | 2.783 | 264.06 | 6.48 | 41.34 |
+| NMPC | Completed | 2.767 | 22.74 | 4.73 | 49.81 |
+| MPPI | Completed | 2.727 | 17.40 | 5.11 | 64.64 |
+
+Linear MPC stopped at 40.03 m of 44.73 m when estimated clearance fell below 6.5 cm. Its tracking and timing metrics cover only the portion driven. Both MPPI runs finished, with final distances of 21.60 cm and 17.40 cm.
+
+[Measurement notes](results/high_speed_physical_tracking/REPORT.md) · [All 13 attempts](results/high_speed_physical_tracking/trials.csv)
+
 ## Low-speed real-vehicle results
 
 Three batches at **0.6–1.0 m/s**, with one selected run per controller in each batch. The table averages the three per-run measurements.
@@ -14,7 +30,7 @@ Three batches at **0.6–1.0 m/s**, with one selected run per controller in each
 
 All fifteen selected runs stopped within 25 cm of the finish. The first Linear MPC result was re-evaluated under this common criterion. [Measurement notes](results/low_speed_physical_tracking/REPORT.md) · [Values from all three batches](results/low_speed_physical_tracking/trials.csv)
 
-## Abstract
+## Simulation overview
 
 This benchmark studies two questions on the 44.73 m Fitzpatrick circuit. How much tracking accuracy does each controller achieve for its computational cost? How reliably does each local planner guide the car around static obstacles, back onto its route, and to a stop? The experiments use a single Ackermann vehicle in F1TENTH Gym and hold the map, reference route, and finish criteria fixed within each comparison.
 

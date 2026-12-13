@@ -1,0 +1,14 @@
+run,controller,selected,outcome,finish_distance_cm,peak_wheel_speed_mps,cross_track_rmse_cm,compute_p95_ms,updates,max_progress_m,stop_diagnostic,build
+20261212_230957,Pure Pursuit,0,Stopped early,13.55,0.000,1.44,66.81,14,0.12,missing fresh synchronized sensors,0ad835c7d31f
+20261212_231632,Pure Pursuit,0,Stopped early,483.76,2.156,12.75,32.67,120,4.83,health_rejected,f3697b9cdd39
+20261212_232425,Pure Pursuit,0,Stopped early,1571.50,2.756,13.53,32.60,308,23.02,Fitzpatrick fixed-route tracking error outside comparison envelope,9b96a14c0f87
+20261212_233006,Pure Pursuit,1,Completed,19.42,2.773,6.82,37.70,626,44.73,,42c984a05c5c
+20261212_233337,LQR,0,Stopped early,,2.491,6.24,33.91,98,4.83,preview footprint clearance,681b3ed78b79
+20261212_233755,LQR,0,Stopped early,,2.795,4.55,33.18,127,9.99,missing fresh synchronized sensors,70bce9feaf32
+20261212_234111,LQR,0,Stopped early,,0.174,12.93,26.70,23,0.00,VESC fault/nonfinite telemetry,c8258cbd4a8f
+20261212_234521,LQR,1,Completed,24.34,2.774,6.92,38.44,605,44.73,,c8258cbd4a8f
+20261212_234827,Linear MPC,0,Stopped early,1615.00,2.744,18.21,131.16,113,17.63,Fitzpatrick fixed-route tracking error outside comparison envelope,f04f76fb356e
+20261212_235344,Linear MPC,1,Stopped early,264.06,2.783,6.48,41.34,497,40.03,current footprint clearance,3395a1f85382
+20261212_235817,NMPC,1,Completed,22.74,2.767,4.73,49.81,612,44.73,,0b4524f30756
+20261213_000117,MPPI,0,Completed,21.60,2.740,7.43,67.81,541,44.73,,793161e52743
+20261213_000351,MPPI,1,Completed,17.40,2.727,5.11,64.64,547,44.73,,793161e52743
