@@ -1,5 +1,13 @@
 # F1TENTH Planning and Control Comparison
 
+## Onboard demo · Dynamic MPC waypoint following
+
+The F1TENTH car follows a sequence of indoor waypoints using **Dynamic Model Predictive Control (DMPC)**. This clip illustrates a separate controller run and is excluded from the five-controller results below.
+
+[![Onboard view of the F1TENTH car following an indoor route with DMPC](media/dmpc-waypoint-following.gif)](media/dmpc-waypoint-following.mp4)
+
+[Full onboard video (MP4, 43 s)](media/dmpc-waypoint-following.mp4) · [Download video](https://raw.githubusercontent.com/yxy12102415/F1Tenth-PnC-Comparison/main/media/dmpc-waypoint-following.mp4)
+
 ## High-speed real-vehicle results
 
 Four of the five controllers completed a lap on their **latest attempt**. The command cap was **3.0 m/s** and the route reference peaked at **2.73 m/s**. The finish criterion required a completed lap and a stop within **50 cm** of the endpoint.
