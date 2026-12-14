@@ -8,6 +8,14 @@ The F1TENTH car follows a sequence of indoor waypoints using **Dynamic Model Pre
 
 [Full onboard video (MP4, 43 s)](media/dmpc-waypoint-following.mp4) · [Download video](https://raw.githubusercontent.com/yxy12102415/F1Tenth-PnC-Comparison/main/media/dmpc-waypoint-following.mp4)
 
+## Obstacle-avoidance demo · Frenet Lattice + Dynamic MPC (DMPC) · External view
+
+Frenet Lattice plans a path around the stationary obstacles, and Dynamic MPC tracks it on the F1TENTH car. This demonstration is separate from the benchmark results below.
+
+[![External view of the F1TENTH car avoiding two obstacles](media/frenet-lattice-dmpc-avoidance.gif)](media/frenet-lattice-dmpc-avoidance.mp4)
+
+[Full run with audio (MP4, 25.3 s)](media/frenet-lattice-dmpc-avoidance.mp4) · The preview combines two 6-second excerpts.
+
 ## High-speed real-vehicle results
 
 Four of the five controllers completed a lap on their **latest attempt**. The command cap was **3.0 m/s** and the route reference peaked at **2.73 m/s**. The finish criterion required a completed lap and a stop within **50 cm** of the endpoint.
