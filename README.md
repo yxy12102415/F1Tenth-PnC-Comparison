@@ -1,20 +1,11 @@
 # F1TENTH Planning and Control Comparison
 
-## Onboard demo · Dynamic MPC waypoint following
+| External · Obstacle avoidance | Onboard · Waypoint tracking |
+| :---: | :---: |
+| ![F1TENTH steering around a stationary obstacle](media/external-preview.webp) | ![Following indoor waypoints with Dynamic MPC](media/waypoints-preview.webp) |
+| [Full MP4 · 25.3 s](media/frenet-lattice-dmpc-avoidance.mp4) | [Full MP4 · 43 s](media/dmpc-waypoint-following.mp4) |
 
-The F1TENTH car follows a sequence of indoor waypoints using **Dynamic Model Predictive Control (DMPC)**. This clip illustrates a separate controller run and is excluded from the five-controller results below.
-
-[![Onboard view of the F1TENTH car following an indoor route with DMPC](media/dmpc-waypoint-following.gif)](media/dmpc-waypoint-following.mp4)
-
-[Full onboard video (MP4, 43 s)](media/dmpc-waypoint-following.mp4) · [Download video](https://raw.githubusercontent.com/yxy12102415/F1Tenth-PnC-Comparison/main/media/dmpc-waypoint-following.mp4)
-
-## Obstacle-avoidance demo · Frenet Lattice + Dynamic MPC (DMPC) · External view
-
-Frenet Lattice plans a path around the stationary obstacles, and Dynamic MPC tracks it on the F1TENTH car. This demonstration is separate from the benchmark results below.
-
-[![External view of the F1TENTH car avoiding two obstacles](media/frenet-lattice-dmpc-avoidance.gif)](media/frenet-lattice-dmpc-avoidance.mp4)
-
-[Full run with audio (MP4, 25.3 s)](media/frenet-lattice-dmpc-avoidance.mp4) · The preview combines two 6-second excerpts.
+The external view shows **Frenet Lattice** planning around static obstacles with **Dynamic MPC (DMPC)** tracking. The onboard view shows a separate DMPC waypoint run. Neither clip is part of the benchmark results below.
 
 ## High-speed real-vehicle results
 
